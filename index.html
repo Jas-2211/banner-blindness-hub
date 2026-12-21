@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banner Blindness Hub — библиотека доказательств</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="brand-bar">
+    <div class="brand-inner">
+      <a class="brand-logo" href="#top">Banner Blindness Hub</a>
+      <p class="brand-subtitle">Библиотека доказательств по баннерной слепоте</p>
+    </div>
+  </header>
+
+  <main id="top" class="page">
+
+    <div class="search-row-wrap">
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="search"
+               placeholder="Найти исследование, приём или вывод..."
+               aria-label="Поиск по библиотеке">
+
+        <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="6"/>
+            <line x1="15" y1="15" x2="21" y2="21"/>
+          </svg>
+          <span>Фильтры</span>
+        </button>
+
+        <nav class="top-tabs" aria-label="Основные разделы">
+          <button class="tab is-active" data-view="library">Библиотека</button>
+          <button class="tab" data-view="map">Карта связей</button>
+        </nav>
+      </div>
+
+      <div id="filters-panel" class="filters-panel" hidden>
+        <div class="fgroup">
+          <p class="fgroup-title">Тип баннера</p>
+          <div class="chips">
+            <button class="chip" data-group="banner" data-value="text">Текстовый</button>
+            <button class="chip" data-group="banner" data-value="graphic">Графический</button>
+            <button class="chip" data-group="banner" data-value="face">С лицом</button>
+            <button class="chip" data-group="banner" data-value="animated">Анимированный</button>
+<button class="chip" data-group="banner" data-value="native">Нативная реклама</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Место баннера</p>
+          <div class="chips">
+            <button class="chip" data-group="place" data-value="top">Сверху</button>
+            <button class="chip" data-group="place" data-value="side">Сбоку</button>
+            <button class="chip" data-group="place" data-value="inside">Внутри контента</button>
+            <button class="chip" data-group="place" data-value="bottom">Внизу</button>
+            <button class="chip" data-group="place" data-value="popup">Всплывающий</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Тип страницы</p>
+          <div class="chips">
+            <button class="chip" data-group="page" data-value="info">Информационная</button>
+            <button class="chip" data-group="page" data-value="shop">Интернет-магазин</button>
+            <button class="chip" data-group="page" data-value="landing">Лендинг</button>
+            <button class="chip" data-group="page" data-value="app">Мобильное приложение</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Устройство</p>
+          <div class="chips">
+            <button class="chip" data-group="device" data-value="desktop">Десктоп</button>
+            <button class="chip" data-group="device" data-value="mobile">Мобильный</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Метод исследования</p>
+          <div class="chips">
+            <button class="chip" data-group="method" data-value="eye">Айтрекинг</button>
+            <button class="chip" data-group="method" data-value="usability">Юзабилити-тест</button>
+            <button class="chip" data-group="method" data-value="recog">Тест на узнавание</button>
+            <button class="chip" data-group="method" data-value="online">Онлайн-эксперимент</button>
+          </div>
+          <button class="chip" data-group="method" data-value="survey">Опрос</button>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Что измеряли</p>
+          <div class="chips">
+            <button class="chip" data-group="metric" data-value="notice">Заметность</button>
+            <button class="chip" data-group="metric" data-value="memory">Запоминание</button>
+            <button class="chip" data-group="metric" data-value="click">Клики</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Год исследования</p>
+          <div class="chips">
+            <button class="chip" data-group="year" data-value="old">До 2010</button>
+            <button class="chip" data-group="year" data-value="mid">2010–2019</button>
+            <button class="chip" data-group="year" data-value="new">2020 и позже</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <p class="fgroup-title">Уровень доверия</p>
+          <div class="chips">
+            <button class="chip" data-group="trust" data-value="high">Высокий</button>
+            <button class="chip" data-group="trust" data-value="mid">Средний</button>
+            <button class="chip" data-group="trust" data-value="low">Низкий</button>
+          </div>
+        </div>
+
+        <div class="filters-actions">
+          <span id="filters-count" class="filters-count">Найдено: 0</span>
+          <button id="filters-reset" class="filters-reset" type="button">Сбросить всё</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+
+      <aside class="sidebar">
+        <p class="sidebar-title">Инструменты</p>
+
+        <nav class="tool-nav">
+          <button class="tool-button is-active" data-tool="myths">Мифы и факты</button>
+          <button class="tool-button" data-tool="calculator">Калькулятор</button>
+          <button class="tool-button" data-tool="hypothesis">Конструктор гипотез</button>
+          <button class="tool-button" data-tool="assistant">Помощник</button>
+        </nav>
+
+        <div class="tool-panels">
+
+          <section id="tool-myths" class="tool-view is-visible">
+  <h3>Мифы и факты</h3>
+  <p class="tool-text">Распространённые убеждения о баннерах и то, что о них говорят исследования из базы. Нажми на утверждение, чтобы увидеть факты.</p>
+  <div id="myths-list" class="myths-list"></div>
+</section>
+
+          <section id="tool-calculator" class="tool-view">
+  <h3>Калькулятор эффекта</h3>
+  <p class="tool-text">Оцените, сколько кликов теряется из-за того, что часть аудитории не замечает баннер, и сколько можно получить, если снизить эту долю. Значения по умолчанию — условный пример, а не данные исследований.</p>
+
+  <div class="stack-form">
+    <label>Показы
+      <input id="calc-impressions" type="number" min="0" value="10000">
+    </label>
+    <label>Текущий CTR, %
+      <input id="calc-ctr" type="number" min="0" max="100" step="0.1" value="1.5">
+    </label>
+    <label>Не замечают баннер сейчас, %
+      <input id="calc-blind" type="number" min="0" max="99" step="1" value="40">
+    </label>
+    <label>Цель: не замечают после изменения, %
+      <input id="calc-target" type="number" min="0" max="99" step="1" value="30">
+    </label>
+    <button id="calc-button" class="button" type="button">Посчитать</button>
+  </div>
+
+  <div id="calc-result" class="calc-result">Здесь появится результат.</div>
+</section>
+
+          <section id="tool-hypothesis" class="tool-view">
+  <h3>Конструктор гипотез</h3>
+  <p class="tool-text">Выберите условия. Конструктор подберёт из базы приёмы с подходящими условиями исследований и соберёт гипотезу для A/B-теста.</p>
+
+  <div class="stack-form">
+    <label>Тип страницы
+      <select id="hyp-page">
+        <option value="info">Информационная</option>
+        <option value="shop">Интернет-магазин</option>
+        <option value="landing">Лендинг</option>
+        <option value="app">Мобильное приложение</option>
+      </select>
+    </label>
+    <label>Место баннера
+      <select id="hyp-place">
+        <option value="top">Сверху</option>
+        <option value="side">Сбоку</option>
+        <option value="inside">Внутри контента</option>
+        <option value="bottom">Внизу</option>
+        <option value="popup">Всплывающий</option>
+      </select>
+    </label>
+    <label>Устройство
+      <select id="hyp-device">
+        <option value="desktop">Десктоп</option>
+        <option value="mobile">Мобильный</option>
+      </select>
+    </label>
+    <label>Что важно
+      <select id="hyp-goal">
+        <option value="notice">Заметность</option>
+        <option value="memory">Запоминание</option>
+        <option value="click">Клики</option>
+      </select>
+    </label>
+    <button id="hyp-button" class="button" type="button">Собрать гипотезу</button>
+  </div>
+
+  <div id="hyp-result" class="calc-result">Здесь появится гипотеза.</div>
+</section>
+
+          <section id="tool-assistant" class="tool-view">
+            <h3>Помощник</h3>
+            <p class="tool-text">Отвечает только по карточкам из базы и показывает источники.</p>
+
+            <div class="chat" id="chat">
+              <div class="message message-bot">
+                <p>Опишите задачу: где стоит баннер, на каком устройстве и что вы хотите, чтобы пользователь заметил.</p>
+              </div>
+            </div>
+
+            <div class="suggestions" id="suggestions">
+              <button class="suggestion" data-question="Как сделать баннер заметнее на мобильном?">Баннер на мобильном</button>
+              <button class="suggestion" data-question="Помогает ли яркий контраст?">Помогает ли яркость?</button>
+              <button class="suggestion" data-question="Что известно про текстовые баннеры?">Текстовые баннеры</button>
+            </div>
+
+            <form class="chat-form" id="chat-form">
+              <input id="chat-input" type="text" placeholder="Напишите вопрос..." autocomplete="off" aria-label="Вопрос помощнику">
+              <button type="submit">Отправить</button>
+            </form>
+          </section>
+
+        </div>
+      </aside>
+
+      <div class="content">
+
+        <section id="view-library" class="view is-visible">
+          <div class="content-head">
+            <div>
+              <p class="eyebrow">Каталог</p>
+              <h1>Библиотека доказательств</h1>
+            </div>
+
+            <div class="filter-buttons" id="filter-buttons">
+              <button class="filter is-active" data-filter="all">Все</button>
+              <button class="filter" data-filter="research">Исследования</button>
+              <button class="filter" data-filter="technique">Приёмы</button>
+            </div>
+          </div>
+
+          <p class="result-count" id="result-count">Загрузка карточек...</p>
+
+          <div id="library-body" class="library-body"></div>
+          <p class="empty-state" id="empty-state" hidden>По этому запросу ничего не нашлось. Попробуй другой фильтр или слово.</p>
+        </section>
+
+        <section id="view-map" class="view">
+          <div class="content-head">
+            <div>
+              <p class="eyebrow">Связи</p>
+              <h1>Карта доказательств</h1>
+            </div>
+
+            <div class="map-controls">
+              <span id="map-count" class="map-count">Ничего не выбрано</span>
+              <button id="map-clear" class="map-clear" type="button">Очистить карту</button>
+            </div>
+          </div>
+
+          <p class="section-note">Слева приёмы, справа исследования. Добавляй карточки кнопкой «На карту» в библиотеке. Бледные карточки подтянулись автоматически по связям.</p>
+
+          <div class="map-legend">
+            <span><i class="lg lg-reduces"></i> снижает слепоту</span>
+            <span><i class="lg lg-conditional"></i> работает при условиях</span>
+            <span><i class="lg lg-harms"></i> может навредить</span>
+            <span><i class="lg lg-none"></i> не влияет</span>
+            <span><i class="lg lg-info"></i> важно для оценки</span>
+            <span><i class="lg lg-thick"></i> толстая линия — прямое доказательство, тонкая — косвенное</span>
+          </div>
+
+          <div class="map-wrap">
+            <p id="map-empty" class="map-empty">Добавь приём или исследование из библиотеки кнопкой «На карту».</p>
+            <svg id="evidence-map" class="evidence-map is-hidden" viewBox="0 0 960 400" role="img"
+                 aria-label="Карта связей между приёмами и исследованиями"></svg>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Banner Blindness Hub — учебный проект.</p>
+    <p>Все выводы в карточках привязаны к источникам.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const mainTabs = document.querySelectorAll(".tab");
+      const mainViews = document.querySelectorAll(".view");
+
+      mainTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          mainTabs.forEach((item) => item.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          mainViews.forEach((view) => view.classList.remove("is-visible"));
+          document.getElementById("view-" + tab.dataset.view).classList.add("is-visible");
+        });
+      });
+
+      const toolButtons = document.querySelectorAll(".tool-button");
+      const toolViews = document.querySelectorAll(".tool-view");
+
+      toolButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          toolButtons.forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          toolViews.forEach((view) => view.classList.remove("is-visible"));
+          document.getElementById("tool-" + button.dataset.tool).classList.add("is-visible");
+        });
+      });
+
+      const filtersToggle = document.getElementById("filters-toggle");
+      const filtersPanel = document.getElementById("filters-panel");
+      const searchWrap = document.querySelector(".search-row-wrap");
+
+      const closeFilters = () => {
+        filtersPanel.hidden = true;
+        filtersToggle.classList.remove("is-open");
+        filtersToggle.setAttribute("aria-expanded", "false");
+      };
+
+      filtersToggle.addEventListener("click", () => {
+        const willOpen = filtersPanel.hidden;
+        filtersPanel.hidden = !willOpen;
+        filtersToggle.classList.toggle("is-open", willOpen);
+        filtersToggle.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!searchWrap.contains(event.target)) closeFilters();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeFilters();
+      });
+    });
+  </script>
+
+  <script src="data.js"></script>
+  <script src="data-extra.js"></script>
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+  <script src="tools.js"></script>
+  <script src="myths.js"></script>
+</body>
+</html>

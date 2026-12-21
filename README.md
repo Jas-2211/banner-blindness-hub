@@ -1,1 +1,0 @@
-# banner-blindness-hub
